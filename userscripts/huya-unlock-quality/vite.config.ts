@@ -16,4 +16,8 @@ export default createMonkeyConfig({
     'run-at': 'document-end',
     noframes: true,
   },
+  server: {
+    port: 20192,
+    hmr: false,
+  },
 })

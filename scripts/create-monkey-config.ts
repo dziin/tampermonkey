@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { defineConfig } from 'vite'
+import { defineConfig, type ServerOptions } from 'vite'
 import monkey, { type MonkeyUserScript } from 'vite-plugin-monkey'
 import monkeyConfig from '../monkey.config.json' with { type: 'json' }
 
@@ -19,12 +19,15 @@ export interface CreateMonkeyConfigOptions {
   dir: string
   /** Tampermonkey userscript metadata */
   userscript: MonkeyUserScript
+  /** Vite dev server options */
+  server?: ServerOptions
 }
 
 /** Build a standardized Vite + vite-plugin-monkey configuration for a userscript package. */
 export function createMonkeyConfig({
   dir,
   userscript,
+  server,
 }: CreateMonkeyConfigOptions) {
   const pkgPath = resolve(dir, 'package.json')
   const { name: id, version } = JSON.parse(
@@ -36,6 +39,7 @@ export function createMonkeyConfig({
   }
 
   return defineConfig({
+    ...(server ? { server } : {}),
     resolve: {
       alias: {
         '@utils': UTILS_DIR,

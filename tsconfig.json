@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@utils": ["./utils/index.ts"],
+      "@utils/*": ["./utils/*"]
+    }
+  },
+  "include": [
+    "utils/**/*.ts",
+    "userscripts/*/src/**/*.ts",
+    "userscripts/*/vite.config.ts",
+    "scripts/**/*.ts"
+  ]
+}

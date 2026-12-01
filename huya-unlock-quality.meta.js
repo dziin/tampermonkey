@@ -2,7 +2,7 @@
 // @name               Unlock Huya High-Resolution Quality
 // @name:zh-CN         解锁虎牙高分辨率画质
 // @namespace          https://github.com/dziin/tampermonkey
-// @version            0.1.0
+// @version            0.0.5
 // @author             dz89
 // @description        Unlock Huya high-resolution video quality and automatically select the highest option.
 // @description:zh-CN  解锁虎牙高分辨率画质并自动切换至最高清晰度。

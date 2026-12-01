@@ -26,6 +26,8 @@ const MAX_ATTEMPTS = 10
 const RETRY_DELAY_MS = 1000
 
 function unlock(): boolean {
+  // Fallback to window in dev mode where unsafeWindow can be undefined under MV3;
+  // keeping the unsafeWindow import preserves `// @grant unsafeWindow` in production builds
   const pageWindow = (unsafeWindow ?? window) as HuyaWindow
   const $ = pageWindow.$
   if (typeof $ !== 'function') return false

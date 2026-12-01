@@ -14,10 +14,15 @@ export default createMonkeyConfig({
     match: ['*://*.huya.com/*'],
     icon: 'https://www.google.com/s2/favicons?sz=64&domain=huya.com',
     'run-at': 'document-end',
+    // Skip sub-iframes, which enforce strict CSP (`script-src 'self'`) and do not host the player
     noframes: true,
   },
   server: {
+    // Huya's CSP (`script-src` / `connect-src`) whitelists http://127.0.0.1:20192,
+    // allowing vite-plugin-monkey dev injection without disabling CSP
     port: 20192,
+    // Huya's CSP blocks ws://127.0.0.1:20192, so Vite HMR WebSocket cannot connect;
+    // refresh the page manually after edits
     hmr: false,
   },
 })

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { basename, resolve } from 'node:path'
 import { defineConfig, type ServerOptions } from 'vite'
 import monkey, { type MonkeyUserScript } from 'vite-plugin-monkey'
 import monkeyConfig from '../monkey.config.json' with { type: 'json' }
@@ -36,6 +36,15 @@ export function createMonkeyConfig({
 
   if (!id || !version) {
     throw new Error(`Missing "name" or "version" in ${pkgPath}`)
+  }
+
+  // Guard against copy-pasting a userscript folder without updating package.json `name`,
+  // which would break homepageURL and overwrite another script's dist output
+  const dirName = basename(dir)
+  if (id !== dirName) {
+    throw new Error(
+      `Package name "${id}" in ${pkgPath} must match directory name "${dirName}"`,
+    )
   }
 
   return defineConfig({

@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '.github/workflows/deploy.yml'
       - 'userscripts/**'
       - 'utils/**'
       - 'scripts/**'
@@ -11,7 +12,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - 'tsconfig.json'
+      - 'tsconfig*.json'
   workflow_dispatch:
 
 permissions:
@@ -52,5 +53,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
-          force_orphan: true
           commit_message: 'chore: deploy userscripts (${{ github.sha }})'
